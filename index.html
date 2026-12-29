@@ -1,0 +1,4158 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FrikkiLendar | Calendario Oficial de Streams & Eventos 2027</title>
+    <style>
+      :root {
+        --bg-body: #0a1214;
+        --bg-surface: #101b1e;
+        --bg-surface-2: #142226;
+        --bg-thead: #0d171a;
+        --border: #1e3237;
+        --border-strong: #2b454c;
+        --text-primary: #f1f5f9;
+        --text-secondary: #8da3a8;
+        --gold: #e5a93b;
+        --gold-hover: #f3ba4a;
+        --gold-soft: rgba(229, 169, 59, 0.12);
+        --gold-border: rgba(229, 169, 59, 0.4);
+        --green: #10b981;
+        --red: #ef4444;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+          Helvetica, Arial, sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-primary);
+        line-height: 1.5;
+        padding: 28px 16px 56px;
+      }
+
+      .container {
+        max-width: 1260px;
+        margin: 0 auto;
+      }
+
+      /* CABECERA ESTILO ORIGINAL */
+      .edition-badge {
+        display: inline-block;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+        background: var(--gold-soft);
+        border: 1px solid var(--gold-border);
+        padding: 6px 18px;
+        border-radius: 4px;
+        margin-bottom: 18px;
+      }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 28px 20px 32px;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 4.65rem;
+      font-weight: 900;
+      letter-spacing: 12px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0;
+      -webkit-text-stroke: 1.5px #ffd97d;
+      filter: drop-shadow(0 0 8px rgba(229, 169, 59, 0.75)) drop-shadow(0 0 1px rgba(229, 169, 59, 0.45));
+    }
+
+      .hero p {
+        max-width: 760px;
+        margin: 0 auto;
+        color: var(--text-secondary);
+        font-size: 0.98rem;
+      }
+
+    .streamer-avatar {
+  position: absolute;
+  right: 28px;
+  bottom: 0;
+  width: 240px;
+  height: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 0 8px rgba(229, 169, 59, 0.75)) drop-shadow(0 0 1px rgba(229, 169, 59, 0.45));
+  pointer-events: none;
+  z-index: 5;
+}
+
+    @media (max-width: 980px) {
+      .streamer-avatar {
+        position: static;
+        width: 115px;
+        margin-top: 12px;
+      }
+    }
+
+      /* BARRA DE MESES */
+      .month-bar {
+        background-color: var(--bg-surface);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 12px;
+        margin-bottom: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .month-pill {
+        text-decoration: none;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--text-primary);
+        background-color: var(--bg-surface-2);
+        border: 1px solid var(--border);
+        padding: 6px 12px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+      }
+
+      .month-pill:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      .month-pill.disabled {
+        opacity: 0.32;
+        pointer-events: none;
+      }
+
+      /* PANEL DE FILTROS & PLANTILLA */
+      .controls-panel {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px 22px;
+        margin-bottom: 32px;
+      }
+
+      .search-row {
+        margin-bottom: 16px;
+      }
+
+      .search-input {
+        width: 100%;
+        background-color: var(--bg-thead);
+        border: 1px solid var(--border-strong);
+        color: var(--text-primary);
+        padding: 11px 15px;
+        border-radius: 6px;
+        font-size: 0.92rem;
+        outline: none;
+      }
+
+      .search-input:focus {
+        border-color: var(--gold);
+      }
+
+      .filter-block {
+        margin-bottom: 14px;
+      }
+
+      .filter-label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--gold);
+        margin-bottom: 8px;
+      }
+
+      .filter-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .filter-btn {
+        background-color: var(--bg-surface-2);
+        color: var(--text-primary);
+        border: 1px solid var(--border);
+        padding: 6px 13px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      .filter-btn.active {
+        background-color: var(--gold);
+        color: #0a1214;
+        border-color: var(--gold);
+        font-weight: 800;
+      }
+
+      .controls-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      .action-btns {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn-outline-gold {
+        background: transparent;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        padding: 6px 13px;
+        border-radius: 4px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+      }
+
+      .btn-outline-gold:hover {
+        background: var(--gold-soft);
+      }
+
+      /* CAJA DE PLANTILLA DE CORREO */
+      .template-drawer {
+        display: none;
+        margin-top: 16px;
+        padding: 18px;
+        background-color: var(--bg-thead);
+        border: 1px solid var(--gold-border);
+        border-radius: 6px;
+      }
+
+      .template-drawer.open {
+        display: block;
+      }
+
+      .template-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .template-header h3 {
+        font-size: 0.86rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--gold);
+      }
+
+      .template-textarea {
+        width: 100%;
+        min-height: 210px;
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        border: 1px solid var(--border-strong);
+        border-radius: 4px;
+        padding: 12px;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        resize: vertical;
+      }
+
+      /* BLOQUES MENSUALES Y TABLAS */
+      .month-block {
+        margin-bottom: 42px;
+      }
+
+      .season-kicker {
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .month-heading {
+        font-size: 1.55rem;
+        font-weight: 900;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #ffffff;
+        margin-bottom: 16px;
+      }
+
+      .table-container {
+        width: 100%;
+        overflow-x: auto;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 960px;
+      }
+
+      thead th {
+        background-color: var(--bg-thead);
+        color: var(--text-secondary);
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        padding: 14px 18px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+
+      tbody td {
+        padding: 18px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        font-size: 0.9rem;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+      tbody tr:hover td {
+        background-color: rgba(255, 255, 255, 0.015);
+      }
+
+      /* CELDAS DE EVENTOS */
+      .cat-tag {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+
+      .ev-name {
+        font-size: 1.02rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 6px;
+      }
+
+      .ev-place {
+        font-size: 0.83rem;
+        color: var(--text-secondary);
+      }
+
+      .ev-date {
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 3px;
+      }
+
+      .ev-time {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      /* INSIGNIAS DE PERMISO */
+      .status-badge {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 4px 10px;
+        border-radius: 3px;
+        margin-bottom: 8px;
+      }
+
+      .status-private {
+        background-color: var(--gold);
+        color: #0a1214;
+      }
+
+      .status-open {
+        background-color: var(--green);
+        color: #051b14;
+      }
+
+      .status-closed {
+        background-color: var(--red);
+        color: #ffffff;
+      }
+
+      .perm-note {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+        line-height: 1.45;
+      }
+
+      .perm-note strong {
+        display: block;
+        color: #cbd5e1;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+      }
+
+      /* PLATAFORMA Y BOTONES DERECHA */
+      .platform-name {
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 0.88rem;
+        margin-bottom: 6px;
+      }
+
+      .channel-link {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--gold);
+        text-decoration: none;
+      }
+
+      .channel-link:hover {
+        text-decoration: underline;
+      }
+
+      .links-col {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .btn-web {
+        display: block;
+        text-align: center;
+        background-color: var(--bg-surface-2);
+        color: #ffffff;
+        border: 1px solid var(--border-strong);
+        padding: 7px 10px;
+        border-radius: 4px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        text-decoration: none;
+      }
+
+      .btn-web:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      .btn-press {
+        display: block;
+        text-align: center;
+        background-color: var(--gold);
+        color: #0a1214;
+        padding: 7px 10px;
+        border-radius: 4px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        text-decoration: none;
+      }
+
+      .btn-press:hover {
+        background-color: var(--gold-hover);
+      }
+
+      .btn-ics {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: transparent;
+      color: var(--gold);
+      border: 1px dashed var(--gold-border);
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ics:hover {
+      background-color: var(--gold-soft);
+      border-style: solid;
+    }
+
+      .mail-link {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        margin-top: 2px;
+        word-break: break-all;
+      }
+
+      .mail-link:hover {
+        color: var(--gold);
+      }
+
+      .empty-msg {
+        display: none;
+        text-align: center;
+        padding: 48px 20px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 0.84rem;
+        padding-top: 28px;
+        border-top: 1px solid var(--border);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="hero">
+        <div class="edition-badge">EDICIÓN 2027 • GLOBAL &amp; CONO SUR</div>
+          <div class="hero-title-row">
+            <h1>FRIKKILENDAR</h1>
+          </div>
+        <p>
+          Guía cronológica de retransmisiones, galas, tecnología, IA,
+          ciberseguridad, ciencia, espacio, anime y divulgación UAP con enlaces
+          de acreditación, contactos de prensa y estado de permisos para Streamers.
+        </p>
+        <img src="streamer-girl.png" alt="Chica Streamer" class="streamer-avatar" />
+      </header>
+
+      <nav class="month-bar" id="month-nav">
+        <a href="#enero" class="month-pill" data-nav="enero">ENERO</a>
+        <a href="#febrero" class="month-pill" data-nav="febrero">FEBRERO</a>
+        <a href="#marzo" class="month-pill" data-nav="marzo">MARZO</a>
+        <a href="#abril" class="month-pill" data-nav="abril">ABRIL</a>
+        <a href="#mayo" class="month-pill" data-nav="mayo">MAYO</a>
+        <a href="#junio" class="month-pill" data-nav="junio">JUNIO</a>
+        <a href="#julio" class="month-pill" data-nav="julio">JULIO</a>
+        <a href="#agosto" class="month-pill" data-nav="agosto">AGOSTO</a>
+        <a href="#septiembre" class="month-pill" data-nav="septiembre"
+          >SEPTIEMBRE</a
+        >
+        <a href="#octubre" class="month-pill" data-nav="octubre">OCTUBRE</a>
+        <a href="#noviembre" class="month-pill" data-nav="noviembre"
+          >NOVIEMBRE</a
+        >
+        <a href="#diciembre" class="month-pill" data-nav="diciembre"
+          >DICIEMBRE</a
+        >
+      </nav>
+
+      <section
+        class="controls-panel"
+        aria-label="Filtros y plantilla de acreditación"
+      >
+        <div class="search-row">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="🔍 Buscar por evento, ciudad, tema o palabra clave (ej. anime, UAP, NASA, Santiago, IA)..."
+          />
+        </div>
+
+        <div class="filter-block">
+          <span class="filter-label">Filtrar por País / Región</span>
+          <div class="filter-buttons" id="country-filters">
+            <button class="filter-btn active" data-country="all">Todos</button>
+            <button class="filter-btn" data-country="argentina">
+              🇦🇷 Argentina
+            </button>
+            <button class="filter-btn" data-country="chile">🇨🇱 Chile</button>
+            <button class="filter-btn" data-country="uruguay">
+              🇺🇾 Uruguay
+            </button>
+            <button class="filter-btn" data-country="paraguay">
+              🇵🇾 Paraguay
+            </button>
+            <button class="filter-btn" data-country="global">
+              🌎 Global / Internacional
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <span class="filter-label">Filtrar por Categoría</span>
+          <div class="filter-buttons" id="category-filters">
+            <button class="filter-btn active" data-category="all">Todas</button>
+            <button class="filter-btn" data-category="tecnologia">
+              Tecnología / IA
+            </button>
+            <button class="filter-btn" data-category="ciberseguridad">
+              Ciberseguridad
+            </button>
+            <button class="filter-btn" data-category="gaming">Gaming</button>
+            <button class="filter-btn" data-category="anime">
+              Anime / Animación
+            </button>
+            <button class="filter-btn" data-category="comiccon">
+              Comic-Con / Cultura Pop
+            </button>
+            <button class="filter-btn" data-category="uap">
+              UFO / UAP / NHI
+            </button>
+            <button class="filter-btn" data-category="ciencia">
+              Ciencia / Espacio
+            </button>
+            <button class="filter-btn" data-category="premios">
+              Premios / Cine / Música
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+        <span class="filter-label">Filtrar por Tipo de Permiso</span>
+        <div class="filter-buttons" id="permission-filters">
+          <button class="filter-btn active" data-permission="all">Todos</button>
+          <button class="filter-btn" data-permission="open">🟢 Abierta</button>
+          <button class="filter-btn" data-permission="private">🟡 Privada (Acreditación)</button>
+          <button class="filter-btn" data-permission="closed">🔴 Cerrada (Watch Party)</button>
+        </div>
+      </div>
+
+        <div class="controls-footer">
+          <span id="filter-status">Mostrando todos los eventos</span>
+          <div class="action-btns">
+            <button class="btn-outline-gold" id="toggle-template-btn">✉ Plantilla de Correo (Acreditación)</button>
+            <button class="btn-outline-gold" id="export-all-ics-btn">📥 Exportar Todo (.ICS)</button>
+            <button class="btn-outline-gold" id="reset-btn">Limpiar filtros</button>
+          </div>
+        </div>
+
+        <div class="template-drawer" id="template-drawer">
+          <div class="template-header">
+            <h3>
+              Plantilla genérica para solicitar permiso de retransmisión /
+              acreditación
+            </h3>
+            <button class="btn-outline-gold" id="copy-template-btn">
+              📋 Copiar plantilla
+            </button>
+          </div>
+          <textarea id="email-template-text" class="template-textarea" readonly>
+              Asunto: Solicitud de acreditación de prensa / autorización de co-streaming – [NOMBRE DEL EVENTO 2027]
+
+              Estimado equipo de prensa y comunicación de [NOMBRE DEL EVENTO],
+
+              Me pongo en contacto con ustedes en representación de [NOMBRE DEL CANAL / MEDIO], un espacio de divulgación y análisis en vivo emitido a través de YouTube y Kick ([ENLACE AL CANAL]).
+
+              Nuestro formato consiste en transmisiones estilo mesa de análisis / podcast en vivo junto a invitados especializados, donde comentamos en tiempo real los principales lanzamientos, conferencias y novedades del sector.
+
+              Con motivo de la próxima edición de [NOMBRE DEL EVENTO], quisiéramos solicitar autorización formal para realizar una retransmisión comentada (co-streaming) de las conferencias principales / paneles públicos, o bien conocer si disponen de un programa de acreditación para creadores de contenido y prensa digital (acceso a señal limpia, kit de prensa o lista blanca de derechos).
+
+              Nos comprometemos a respetar íntegramente sus pautas de difusión, mantener visibles los créditos oficiales del evento y enlazar sus canales y sitio web oficial en la descripción de nuestra transmisión.
+
+              Quedo a entera disposición para brindar métricas del canal o completar el formulario de acreditación correspondiente.
+
+              Muchas gracias por su tiempo y consideración.
+
+              Saludos cordiales,
+              [TU NOMBRE / ROL]
+              [NOMBRE DEL CANAL / MEDIO]
+              [ENLACE YOUTUBE / KICK]
+              [CORREO DE CONTACTO]
+          </textarea
+          >
+        </div>
+      </section>
+
+      <div class="empty-msg" id="empty-msg">
+        No se encontraron eventos con esos filtros. Prueba limpiando la búsqueda
+        o combinando otra categoría.
+      </div>
+
+      <!-- ENERO 2027 -->
+      <section class="month-block" id="enero" data-month="enero">
+        <div class="season-kicker">TEMPORADA 2027</div>
+        <h2 class="month-heading">ENERO 2027</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%">Evento &amp; Categoría</th>
+                <th style="width: 17%">Fecha y Horario (ART)</th>
+                <th style="width: 27%">Retransmisión &amp; Permisos</th>
+                <th style="width: 15%">Plataforma Oficial</th>
+                <th style="width: 15%">Contacto &amp; Enlaces</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- DUPLICABLE X EVENTO -->
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag"
+                    >Tecnología / IA / Robótica / Hardware</span
+                  >
+                  <div class="ev-name">
+                    CES 2027 (Consumer Electronics Show)
+                  </div>
+                  <div class="ev-place">📍 Las Vegas, EE. UU. / Online</div>
+                </td>
+                <td>
+                  <div class="ev-date">5 al 8 de enero de 2027 •</div>
+                  <div class="ev-time">14:00 a 22:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Requiere acreditación)</span
+                  >
+                  <div class="perm-note">
+                    <strong
+                      >PEDIR PERMISO DE RETRANSMISIÓN / ACREDITACIÓN:</strong
+                    >
+                    Solicitar acreditación de prensa o creador de contenido 2
+                    meses antes para acceder a feeds limpios en YouTube/Kick.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube / Web Oficial CES</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://ces.tech" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a href="https://ces.tech" target="_blank" class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:cesmedia@cta.tech" class="mail-link"
+                      >✉ cesmedia@cta.tech</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <!-- DUPLICABLE X EVENTO -->
+              <tr
+                class="event-row"
+                data-country="chile"
+                data-category="ciencia"
+              >
+                <td>
+                  <span class="cat-tag">Ciencia / IA / Futuro / Chile</span>
+                  <div class="ev-name">Congreso Futuro 2027</div>
+                  <div class="ev-place">
+                    📍 Santiago, Chile / Streaming Abierto
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">18 al 23 de enero de 2027 •</div>
+                  <div class="ev-time">09:30 a 19:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Divulgación / Co-stream)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN PERMITIDA CON CRÉDITO:</strong> Evento
+                    gratuito de divulgación científica e IA. Escribir a prensa
+                    para solicitar kit de medios o retransmitir citando fuente.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    YouTube Congreso Futuro / Senado TV
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://congresofuturo.cl"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://congresofuturo.cl"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a
+                      href="mailto:comunicaciones@encuentrosdelfuturo.cl"
+                      class="mail-link"
+                      >✉ comunicaciones@encuentrosdelfuturo.cl</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="gaming"
+              >
+                <td>
+                  <span class="cat-tag">Gaming / Speedrun / Benéfico</span>
+                  <div class="ev-name">Awesome Games Done Quick 2027 (AGDQ)</div>
+                  <div class="ev-place">📍 EE. UU. / Twitch &amp; YouTube</div>
+                </td>
+                <td>
+                  <div class="ev-date">Enero 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">24 horas en vivo (Maratón)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Co-stream comunitario)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN COMENTADA PERMITIDA:</strong> Maratón
+                    de speedruns con streaming abierto oficial. Ideal para
+                    reaccionar en vivo con invitados gamers citando el evento.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Twitch GamesDoneQuick / YouTube</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://gamesdonequick.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://gamesdonequick.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@gamesdonequick.com" class="mail-link"
+                      >✉ press@gamesdonequick.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FEBRERO 2027 -->
+      <section class="month-block" id="febrero" data-month="febrero">
+        <div class="season-kicker">TEMPORADA 2027</div>
+        <h2 class="month-heading">FEBRERO 2027</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%">Evento &amp; Categoría</th>
+                <th style="width: 17%">Fecha y Horario (ART)</th>
+                <th style="width: 27%">Retransmisión &amp; Permisos</th>
+                <th style="width: 15%">Plataforma Oficial</th>
+                <th style="width: 15%">Contacto &amp; Enlaces</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="premios"
+              >
+                <td>
+                  <span class="cat-tag">Música / Premios</span>
+                  <div class="ev-name">Premios Grammy 2027 (69.ª Edición)</div>
+                  <div class="ev-place">📍 Los Ángeles, EE. UU.</div>
+                </td>
+                <td>
+                  <div class="ev-date">7 de febrero de 2027 •</div>
+                  <div class="ev-time">21:00 a 01:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-closed"
+                    >Cerrada (Solo Watch Party sin señal)</span
+                  >
+                  <div class="perm-note">
+                    <strong>NO SE PERMITE RETRANSMITIR SEÑAL NI AUDIO:</strong>
+                    Derechos exclusivos de TV. Hacer mesa debate en vivo
+                    mostrando solo cámaras y temporizador sincronizado.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    CBS / Paramount+ / YouTube Live
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://grammy.com" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="gaming"
+              >
+                <td>
+                  <span class="cat-tag">Gaming / Anuncios / PlayStation</span>
+                  <div class="ev-name">
+                    PlayStation State of Play (Edición Invierno Boreal)
+                  </div>
+                  <div class="ev-place">📍 Online / YouTube &amp; Twitch PlayStation</div>
+                </td>
+                <td>
+                  <div class="ev-date">Febrero 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">19:00 ART (Horario habitual)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Co-stream comentado)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN EN VIVO PERMITIDA:</strong> Sony
+                    permite reaccionar en directo en YouTube y Kick. Mutear
+                    tráilers con canciones licenciadas para evitar reclamos en el VOD.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube PlayStation / Twitch</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://playstation.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://sonyinteractive.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="argentina"
+                data-category="uap"
+              >
+                <td>
+                  <span class="cat-tag">UFO / UAP / Argentina</span>
+                  <div class="ev-name">
+                    Festival Alienígena 2027 (Capilla del Monte)
+                  </div>
+                  <div class="ev-place">
+                    📍 Capilla del Monte, Córdoba, Argentina
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">12 al 14 de febrero de 2027 •</div>
+                  <div class="ev-time">19:00 a 23:59 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta con aviso a prensa</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO / AVISAR A PRENSA MUNICIPAL:</strong>
+                    Evento público con charlas UAP. Enviar correo a Turismo de
+                    Capilla del Monte para acreditar cobertura en vivo.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    YouTube / Redes Turismo Capilla
+                  </div>
+                  <a
+                    href="https://turismocapilla.gob.ar"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://turismocapilla.gob.ar"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://capilladelmonte.gov.ar"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a
+                      href="mailto:turismo@capilladelmonte.gov.ar"
+                      class="mail-link"
+                      >✉ turismo@capilladelmonte.gov.ar</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="event-row" data-country="global" data-category="uap">
+                <td>
+                  <span class="cat-tag">UFO / UAP / NHI / Divulgación</span>
+                  <div class="ev-name">Conscious Life Expo 2027</div>
+                  <div class="ev-place">
+                    📍 Los Ángeles, EE. UU. / Streaming
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">19 al 22 de febrero de 2027 •</div>
+                  <div class="ev-time">15:00 a 23:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Requiere permiso de prensa)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO DE RETRANSMISIÓN:</strong> Contactar
+                    al equipo de prensa de Conscious Life Expo para autorización
+                    de paneles UAP o clips comentados en vivo.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Web Oficial / YouTube</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://consciouslifeexpo.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://consciouslifeexpo.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a
+                      href="mailto:press@consciouslifeexpo.com"
+                      class="mail-link"
+                      >✉ press@consciouslifeexpo.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag">Tecnología / Hardware / IA Móvil</span>
+                  <div class="ev-name">Samsung Galaxy Unpacked 2027</div>
+                  <div class="ev-place">📍 San Francisco / YouTube Samsung</div>
+                </td>
+                <td>
+                  <div class="ev-date">Febrero 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">15:00 ART (Horario habitual)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Directo comentado)</span
+                  >
+                  <div class="perm-note">
+                    <strong>CO-STREAM COMENTADO PERMITIDO:</strong> Samsung
+                    transmite abierto en YouTube; permitido reaccionar en vivo
+                    en YouTube y Kick citando la señal oficial.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Samsung</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://samsung.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://samsung.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MARZO 2027 -->
+      <section class="month-block" id="marzo" data-month="marzo">
+        <div class="season-kicker">TEMPORADA 2027</div>
+        <h2 class="month-heading">MARZO 2027</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%">Evento &amp; Categoría</th>
+                <th style="width: 17%">Fecha y Horario (ART)</th>
+                <th style="width: 27%">Retransmisión &amp; Permisos</th>
+                <th style="width: 15%">Plataforma Oficial</th>
+                <th style="width: 15%">Contacto &amp; Enlaces</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag">Tecnología / Hardware / Software</span>
+                  <div class="ev-name">Mobile World Congress (MWC 2027)</div>
+                  <div class="ev-place">📍 Barcelona, España / Online</div>
+                </td>
+                <td>
+                  <div class="ev-date">1 al 4 de marzo de 2027 •</div>
+                  <div class="ev-time">06:00 a 15:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Acreditación de prensa)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Registrarse
+                    en el portal de prensa de GSMA con antelación para
+                    retransmitir keynotes en YouTube/Kick.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube / Mobile World Live</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://mwcbarcelona.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://mwcbarcelona.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:pressoffice@gsma.com" class="mail-link"
+                      >✉ pressoffice@gsma.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="premios"
+              >
+                <td>
+                  <span class="cat-tag">Cine / Animación / Premios</span>
+                  <div class="ev-name">Premios Oscar 2027 (99.ª Edición)</div>
+                  <div class="ev-place">
+                    📍 Dolby Theatre, Los Ángeles, EE. UU.
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">7 de marzo de 2027 •</div>
+                  <div class="ev-time">21:00 a 01:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-closed"
+                    >Cerrada (Solo Watch Party sin señal)</span
+                  >
+                  <div class="perm-note">
+                    <strong>NO SE PERMITE RETRANSMITIR SEÑAL NI AUDIO:</strong>
+                    Derechos exclusivos de ABC/Disney. Ideal para formato
+                    podcast en vivo analizando Cine y Mejor Película Animada.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    ABC / Max / YouTube (Alfombra Roja)
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://oscars.org" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="event-row" data-country="global" data-category="tecnologia">
+              <td>
+                <span class="cat-tag">Tecnología / IA / Robótica</span>
+                <div class="ev-name">SXSW 2027 (South by Southwest — Tech &amp; AI Track)</div>
+                <div class="ev-place">📍 Austin, Texas, EE. UU. / Online</div>
+              </td>
+              <td>
+                <div class="ev-date">12 al 18 de marzo de 2027 •</div>
+                <div class="ev-time">13:00 a 22:00 ART</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta en charlas destacadas YouTube</span>
+                <div class="perm-note"><strong>CO-STREAM COMENTADO PERMITIDO:</strong> SXSW transmite keynotes de IA, cine y ciencia abiertas en YouTube. Ideal para analizar tendencias con invitados.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube SXSW</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://sxsw.com" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://sxsw.com" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:press@sxsw.com" class="mail-link">✉ press@sxsw.com</a>
+                </div>
+              </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag">IA / Robótica / Hardware</span>
+                  <div class="ev-name">
+                    NVIDIA GTC 2027 (Keynote Jensen Huang)
+                  </div>
+                  <div class="ev-place">📍 San José, California / Online</div>
+                </td>
+                <td>
+                  <div class="ev-date">15 al 18 de marzo de 2027 •</div>
+                  <div class="ev-time">Keynote 16:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Con condiciones)</span
+                  >
+                  <div class="perm-note">
+                    <strong>CO-STREAM COMENTADO PERMITIDO:</strong> NVIDIA
+                    permite reaccionar en vivo a la Keynote principal en
+                    YouTube/Kick sin monetizar como propio. Contactar prensa
+                    para kit de medios.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube NVIDIA / Web GTC</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://nvidia.com" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://nvidia.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@nvidia.com" class="mail-link"
+                      >✉ press@nvidia.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="gaming"
+              >
+                <td>
+                  <span class="cat-tag">Gaming / Desarrollo</span>
+                  <div class="ev-name">
+                    Game Developers Conference (GDC 2027)
+                  </div>
+                  <div class="ev-place">📍 San Francisco, EE. UU. / Twitch</div>
+                </td>
+                <td>
+                  <div class="ev-date">15 al 19 de marzo de 2027 •</div>
+                  <div class="ev-time">14:00 a 22:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Permiso para premios)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO DE RETRANSMISIÓN:</strong> Solicitar
+                    pase de prensa para retransmitir los GDC Awards e IGF
+                    Awards.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Twitch GDC / YouTube</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://gdconf.com" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://gdconf.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:gdcpress@informa.com" class="mail-link"
+                      >✉ gdcpress@informa.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="event-row" data-country="global" data-category="anime">
+                <td>
+                  <span class="cat-tag">Anime / Animación / Estrenos</span>
+                  <div class="ev-name">
+                    AnimeJapan 2027 (Paneles &amp; Tráilers)
+                  </div>
+                  <div class="ev-place">
+                    📍 Tokyo Big Sight, Japón / YouTube
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">27 y 28 de marzo de 2027 •</div>
+                  <div class="ev-time">21:00 a 05:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta en paneles oficiales YouTube</span
+                  >
+                  <div class="perm-note">
+                    <strong>REACCIÓN PERMITIDA A TRÁILERS Y PANELES:</strong>
+                    Los escenarios AJ Stage en YouTube permiten co-stream
+                    comentado; mutear canciones opening/ending con copyright.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube AnimeJapan / Aniplex</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://anime-japan.jp"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://anime-japan.jp"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@anime-japan.jp" class="mail-link"
+                      >✉ press@anime-japan.jp</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="chile"
+                data-category="ciberseguridad"
+              >
+                <td>
+                  <span class="cat-tag">Ciberseguridad / Chile</span>
+                  <div class="ev-name">
+                    CyberSecurity Bank &amp; Government Chile 2027
+                  </div>
+                  <div class="ev-place">📍 Santiago, Chile</div>
+                </td>
+                <td>
+                  <div class="ev-date">30 de marzo de 2027 •</div>
+                  <div class="ev-time">09:00 a 18:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Acreditación prensa)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO DE STREAMING:</strong> Contactar a
+                    MTICS Chile para acreditar cobertura o retransmitir charlas
+                    sobre ciberseguridad financiera y gubernamental.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Web Oficial MTICS / Streaming</div>
+                  <a
+                    href="https://mtics.cl"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://mtics.cl" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a href="https://mtics.cl" target="_blank" class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:contacto@mtics.cl" class="mail-link"
+                      >✉ contacto@mtics.cl</a
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ABRIL 2027 -->
+      <section class="month-block" id="abril" data-month="abril">
+        <div class="season-kicker">TEMPORADA 2027</div>
+        <h2 class="month-heading">ABRIL 2027</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%">Evento &amp; Categoría</th>
+                <th style="width: 17%">Fecha y Horario (ART)</th>
+                <th style="width: 27%">Retransmisión &amp; Permisos</th>
+                <th style="width: 15%">Plataforma Oficial</th>
+                <th style="width: 15%">Contacto &amp; Enlaces</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="ciencia"
+              >
+                <td>
+                  <span class="cat-tag">Espacio / NASA / Ciencia</span>
+                  <div class="ev-name">
+                    Ventana de Lanzamientos NASA / SpaceX (Q2)
+                  </div>
+                  <div class="ev-place">
+                    📍 Cabo Cañaveral, EE. UU. / Online
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">Abril 2027 •</div>
+                  <div class="ev-time">
+                    Horario según ventana de lanzamiento
+                  </div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Dominio Público NASA)</span
+                  >
+                  <div class="perm-note">
+                    <strong>NO REQUIERE PERMISO (DOMINIO PÚBLICO):</strong> Todo
+                    el material en vivo de NASA TV / YouTube es libre de
+                    derechos para retransmitir en YouTube y Kick con invitados.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube NASA / NASA+</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://nasa.gov" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a href="https://nasa.gov" target="_blank" class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:hq-media@mail.nasa.gov" class="mail-link"
+                      >✉ hq-media@mail.nasa.gov</a
+                    >
+                  </div>
+                </td>
+              </tr>
+               <tr
+                class="event-row"
+                data-country="global"
+                data-category="gaming"
+              >
+                <td>
+                  <span class="cat-tag">Gaming / Indie / Anuncios</span>
+                  <div class="ev-name">
+                    The Triple-i Initiative Showcase 2027
+                  </div>
+                  <div class="ev-place">📍 Online / YouTube &amp; Twitch</div>
+                </td>
+                <td>
+                  <div class="ev-date">Abril 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">14:00 ART (Horario habitual)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Co-stream fomentado)</span
+                  >
+                  <div class="perm-note">
+                    <strong>CO-STREAM COMENTADO PERMITIDO:</strong> Showcase
+                    digital de estudios independientes con anuncios mundiales y
+                    permiso explícito de retransmisión en YouTube y Kick.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube / Twitch Triple-i</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://iii-initiative.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://iii-initiative.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag">IA / Cloud / Tecnología</span>
+                  <div class="ev-name">Google Cloud Next 2027 (Keynote IA)</div>
+                  <div class="ev-place">📍 EE. UU. / YouTube Google Cloud</div>
+                </td>
+                <td>
+                  <div class="ev-date">Abril 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">13:00 ART (Horario habitual)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Keynote comentada)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN EN VIVO PERMITIDA:</strong> Google
+                    emite la conferencia inaugural abierta en YouTube; ideal
+                    para analizar novedades de Gemini e IA con invitados.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Google Cloud</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://withgoogle.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://blog.google"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@google.com" class="mail-link"
+                      >✉ press@google.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="uruguay"
+                data-category="anime"
+              >
+                <td>
+                  <span class="cat-tag">Anime / Gaming / Uruguay</span>
+                  <div class="ev-name">Geek XP Uruguay 2027</div>
+                  <div class="ev-place">
+                    📍 Centro de Eventos del LATU, Montevideo, Uruguay
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">17 y 18 de abril de 2027 •</div>
+                  <div class="ev-time">14:00 a 21:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Acreditación creador)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO / ENTREVISTAS:</strong> Convención de
+                    anime, cosplay y gaming. Contactar prensa para cubrir
+                    paneles o hacer móviles en vivo en YouTube/Kick.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Redes Oficiales Geek XP</div>
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://geekxpuruguay.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://geekxpuruguay.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:geekxpuruguay@gmail.com" class="mail-link"
+                      >✉ geekxpuruguay@gmail.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="uruguay"
+                data-category="comiccon"
+              >
+                <td>
+                  <span class="cat-tag">Comic-Con / Anime / Uruguay</span>
+                  <div class="ev-name">Expoconvention Punta del Este 2027</div>
+                  <div class="ev-place">
+                    📍 Punta del Este Convention Center, Uruguay
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">17 y 18 de abril de 2027 •</div>
+                  <div class="ev-time">14:00 a 22:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Acreditación de prensa)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Solicitar
+                    pase de prensa con antelación para retransmitir charlas con
+                    actores de doblaje de anime e invitados.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Web Oficial Expoconvention</div>
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://expoconvention.uy"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://expoconvention.uy"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a
+                      href="mailto:prensa@puntadelesteconvention.com"
+                      class="mail-link"
+                      >✉ prensa@puntadelesteconvention.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="event-row" data-country="chile" data-category="uap">
+                <td>
+                  <span class="cat-tag">UFO / UAP / Astronomía / Chile</span>
+                  <div class="ev-name">
+                    Jornadas de Divulgación UAP y Cielos de Chile
+                  </div>
+                  <div class="ev-place">
+                    📍 Cajón del Maipo / Valle del Elqui, Chile
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">Abril 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">20:00 a 00:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta con autorización de organizadores</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO PARA CO-STREAM:</strong> Encuentros de
+                    investigación OVNI/UAP (agrupaciones tipo AION / CEFAA /
+                    divulgadores locales). Contactar por mail para retransmitir
+                    charlas o vigilia en vivo.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Divulgación UAP Chile</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://dgac.gob.cl"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://dgac.gob.cl"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:sefaa@dgac.gob.cl" class="mail-link"
+                      >✉ sefaa@dgac.gob.cl</a
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MAYO 2027 -->
+      <section class="month-block" id="mayo" data-month="mayo">
+        <div class="season-kicker">TEMPORADA 2027</div>
+        <h2 class="month-heading">MAYO 2027</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%">Evento &amp; Categoría</th>
+                <th style="width: 17%">Fecha y Horario (ART)</th>
+                <th style="width: 27%">Retransmisión &amp; Permisos</th>
+                <th style="width: 15%">Plataforma Oficial</th>
+                <th style="width: 15%">Contacto &amp; Enlaces</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="event-row" data-country="uruguay" data-category="ciberseguridad">
+              <td>
+                <span class="cat-tag">Ciberseguridad / Tecnología / Uruguay</span>
+                <div class="ev-name">Encuentro Nacional de Ciberseguridad (AGESIC / CERTuy)</div>
+                <div class="ev-place">📍 Montevideo, Uruguay / Streaming</div>
+              </td>
+              <td>
+                <div class="ev-date">Mayo 2027 (Fecha a confirmar) •</div>
+                <div class="ev-time">10:00 a 17:00 ART</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta (Streaming institucional)</span>
+                <div class="perm-note"><strong>RETRANSMISIÓN DIVULGATIVA PERMITIDA:</strong> Jornadas abiertas de seguridad informática e infraestructura crítica transmitidas por canales oficiales de Uruguay.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube AGESIC Uruguay</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://gub.uy" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://cert.uy" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:comunicacion@agesic.gub.uy" class="mail-link">✉ comunicacion@agesic.gub.uy</a>
+                </div>
+              </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag">IA / Software / Tecnología</span>
+                  <div class="ev-name">Google I/O 2027</div>
+                  <div class="ev-place">📍 Mountain View, EE. UU. / Online</div>
+                </td>
+                <td>
+                  <div class="ev-date">11 y 12 de mayo de 2027 •</div>
+                  <div class="ev-time">14:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Keynote comentada)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN EN VIVO PERMITIDA:</strong> Google
+                    permite reaccionar en vivo en YouTube y Kick. Silenciar
+                    música de espera previa para evitar reclamos en VOD.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Google</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://io.google" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://blog.google"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@google.com" class="mail-link"
+                      >✉ press@google.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag">IA / Software / Tecnología</span>
+                  <div class="ev-name">Microsoft Build 2027</div>
+                  <div class="ev-place">📍 Seattle, EE. UU. / Online</div>
+                </td>
+                <td>
+                  <div class="ev-date">18 al 20 de mayo de 2027 •</div>
+                  <div class="ev-time">13:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Keynote comentada)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN EN VIVO PERMITIDA:</strong> Permitido
+                    co-stream con comentarios propios y debate de la sesión
+                    inaugural en YouTube y Kick.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Microsoft Developer</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://microsoft.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://microsoft.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a
+                      href="mailto:rapidresponse@we-worldwide.com"
+                      class="mail-link"
+                      >✉ rapidresponse@we-worldwide.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="event-row" data-country="global" data-category="anime">
+                <td>
+                  <span class="cat-tag">Anime / Animación / Premios</span>
+                  <div class="ev-name">Crunchyroll Anime Awards 2027</div>
+                  <div class="ev-place">
+                    📍 Tokio, Japón / YouTube &amp; Twitch
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">22 de mayo de 2027 •</div>
+                  <div class="ev-time">06:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Co-stream fomentado)</span
+                  >
+                  <div class="perm-note">
+                    <strong>CO-STREAM PERMITIDO EN YOUTUBE Y KICK:</strong>
+                    Crunchyroll habilita retransmisión oficial comentada de la
+                    ceremonia. Mutear presentaciones musicales en vivo para
+                    proteger el VOD.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Crunchyroll / Twitch</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://crunchyroll.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://crunchyroll.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@crunchyroll.com" class="mail-link"
+                      >✉ press@crunchyroll.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="argentina"
+                data-category="comiccon"
+              >
+                <td>
+                  <span class="cat-tag"
+                    >Comic-Con / Cine / Anime / Argentina</span
+                  >
+                  <div class="ev-name">
+                    Argentina Comic-Con 2027 (Edición Invierno)
+                  </div>
+                  <div class="ev-place">
+                    📍 Centro Costa Salguero, Buenos Aires, Argentina
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">21 al 23 de mayo de 2027 •</div>
+                  <div class="ev-time">12:00 a 21:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Acreditación de prensa)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Solicitar
+                    acreditación de prensa o creador de contenido 1 mes antes en
+                    la web oficial.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    YouTube / Twitch Argentina Comic-Con
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://argentinacomiccon.com.ar"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://argentinacomiccon.com.ar"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:prensa@comic-con.com.ar" class="mail-link"
+                      >✉ prensa@comic-con.com.ar</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="argentina"
+                data-category="premios"
+              >
+                <td>
+                  <span class="cat-tag">Música / Premios / Argentina</span>
+                  <div class="ev-name">
+                    Premios Gardel 2027 (Música Argentina)
+                  </div>
+                  <div class="ev-place">📍 Buenos Aires, Argentina</div>
+                </td>
+                <td>
+                  <div class="ev-date">26 de mayo de 2027 •</div>
+                  <div class="ev-time">21:00 ART (Fecha estimada)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-closed"
+                    >Cerrada (Solo Watch Party sin señal)</span
+                  >
+                  <div class="perm-note">
+                    <strong>NO RETRANSMITIR SEÑAL NI MÚSICA:</strong> Derechos
+                    de CAPIF y señal emisora. Hacer Watch Party en vivo sin
+                    señal de audio ni video oficial.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    YouTube Premios Gardel / TV Pública
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://premiosgardel.org.ar"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- JUNIO 2027 -->
+      <section class="month-block" id="junio" data-month="junio">
+        <div class="season-kicker">TEMPORADA 2027</div>
+        <h2 class="month-heading">JUNIO 2027</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%">Evento &amp; Categoría</th>
+                <th style="width: 17%">Fecha y Horario (ART)</th>
+                <th style="width: 27%">Retransmisión &amp; Permisos</th>
+                <th style="width: 15%">Plataforma Oficial</th>
+                <th style="width: 15%">Contacto &amp; Enlaces</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr
+                class="event-row"
+                data-country="chile"
+                data-category="ciberseguridad"
+              >
+                <td>
+                  <span class="cat-tag">Ciberseguridad / Chile</span>
+                  <div class="ev-name">Cyber Summit Conce 2027</div>
+                  <div class="ev-place">📍 Concepción, Biobío, Chile</div>
+                </td>
+                <td>
+                  <div class="ev-date">3 de junio de 2027 •</div>
+                  <div class="ev-time">09:00 a 18:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Acreditación prensa)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Cumbre
+                    regional de ciberresiliencia. Contactar a la organización de
+                    Cyber Summit Chile para cubrir charlas.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Web Oficial Cyber Summit</div>
+                  <a
+                    href="https://cybersummit.cl"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://cybersummit.cl"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://cybersummit.cl"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:contacto@cybersummit.cl" class="mail-link"
+                      >✉ contacto@cybersummit.cl</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="gaming"
+              >
+                <td>
+                  <span class="cat-tag">Gaming / Anuncios</span>
+                  <div class="ev-name">
+                    Summer Game Fest 2027 (Live Showcase)
+                  </div>
+                  <div class="ev-place">
+                    📍 YouTube Theater, Los Ángeles / Online
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">4 de junio de 2027 •</div>
+                  <div class="ev-time">18:00 a 20:30 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta con registro Whitelist</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO (FORMULARIO CO-STREAM):</strong>
+                    Llenar formulario oficial 3 semanas antes para entrar en
+                    lista blanca de YouTube/Kick. Silenciar música licenciada.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    YouTube thegameawards / Twitch
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://summergamefest.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://summergamefest.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@summergamefest.com" class="mail-link"
+                      >✉ press@summergamefest.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="gaming"
+              >
+                <td>
+                  <span class="cat-tag">Gaming / Anuncios</span>
+                  <div class="ev-name">Xbox Games Showcase 2027</div>
+                  <div class="ev-place">📍 Online / Los Ángeles</div>
+                </td>
+                <td>
+                  <div class="ev-date">6 de junio de 2027 •</div>
+                  <div class="ev-time">14:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Co-stream fomentado)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN PERMITIDA:</strong> Xbox fomenta el
+                    co-streaming en YouTube y Kick. Activar modo sin música con
+                    copyright si lo habilitan.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Xbox / Twitch Xbox</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://xbox.com" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a href="https://xbox.com" target="_blank" class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:xboxpress@assemblyinc.com" class="mail-link"
+                      >✉ xboxpress@assemblyinc.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag"
+                    >Tecnología / Software / IA / Hardware</span
+                  >
+                  <div class="ev-name">Apple WWDC 2027 (Keynote)</div>
+                  <div class="ev-place">📍 Apple Park, Cupertino / Online</div>
+                </td>
+                <td>
+                  <div class="ev-date">7 de junio de 2027 •</div>
+                  <div class="ev-time">14:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Solo directo comentado)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN EN VIVO PERMITIDA:</strong> Se permite
+                    reaccionar en directo, pero Apple suele bloquear el VOD si
+                    queda música comercial de fondo.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Apple / Apple.com</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://apple.com" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://apple.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:media.help@apple.com" class="mail-link"
+                      >✉ media.help@apple.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="event-row" data-country="global" data-category="anime">
+                <td>
+                  <span class="cat-tag">Animación / Cine / Series</span>
+                  <div class="ev-name">
+                    Festival Internacional de Animación Annecy 2027
+                  </div>
+                  <div class="ev-place">📍 Annecy, Francia / Online</div>
+                </td>
+                <td>
+                  <div class="ev-date">13 al 19 de junio de 2027 •</div>
+                  <div class="ev-time">10:00 a 16:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta en tráilers y charlas YouTube</span
+                  >
+                  <div class="perm-note">
+                    <strong>REACCIÓN PERMITIDA A TRÁILERS OFICIALES:</strong>
+                    Los estudios (Netflix, Pixar, anime japonés) liberan
+                    adelantos en YouTube; comentar tráilers oficiales y
+                    conferencias abiertas.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    YouTube Annecy Festival / Estudios
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://annecyfestival.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://annecyfestival.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@citia.org" class="mail-link"
+                      >✉ press@citia.org</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="event-row" data-country="global" data-category="uap">
+                <td>
+                  <span class="cat-tag">UFO / UAP / NHI / Divulgación</span>
+                  <div class="ev-name">
+                    Congreso Internacional OVNI Oviedo 2027
+                  </div>
+                  <div class="ev-place">📍 Oviedo, Asturias, España</div>
+                </td>
+                <td>
+                  <div class="ev-date">12 y 13 de junio de 2027 •</div>
+                  <div class="ev-time">05:00 a 15:00 ART (Confirmado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Requiere autorización)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO DE RETRANSMISIÓN:</strong> Evento con
+                    entrada y streaming propio. Contactar a la organización vía
+                    web de venta/prensa antes de retransmitir.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Streaming Oficial / YouTube</div>
+                  <a
+                    href="https://entrees.es"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://entrees.es" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://entrees.es"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:info@entrees.es" class="mail-link"
+                      >✉ info@entrees.es</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="gaming"
+              >
+                <td>
+                  <span class="cat-tag">Gaming / PC / Hardware &amp; Software</span>
+                  <div class="ev-name">PC Gaming Show 2027</div>
+                  <div class="ev-place">📍 Online / YouTube &amp; Twitch PC Gamer</div>
+                </td>
+                <td>
+                  <div class="ev-date">Junio 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">17:00 ART (Horario habitual)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Co-stream comentado)</span
+                  >
+                  <div class="perm-note">
+                    <strong>CO-STREAM COMENTADO PERMITIDO:</strong> Show anual
+                    con decenas de tráilers y entrevistas de PC gaming emitido
+                    en abierto por YouTube y Twitch.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube PC Gamer / Twitch</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://pcgamingshow.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://pcgamer.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- JULIO 2027 -->
+      <section class="month-block" id="julio" data-month="julio">
+        <div class="season-kicker">TEMPORADA 2027</div>
+        <h2 class="month-heading">JULIO 2027</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%">Evento &amp; Categoría</th>
+                <th style="width: 17%">Fecha y Horario (ART)</th>
+                <th style="width: 27%">Retransmisión &amp; Permisos</th>
+                <th style="width: 15%">Plataforma Oficial</th>
+                <th style="width: 15%">Contacto &amp; Enlaces</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="event-row" data-country="global" data-category="anime">
+                <td>
+                  <span class="cat-tag">Anime / Animación / Estrenos</span>
+                  <div class="ev-name">Anime Expo 2027 (AX)</div>
+                  <div class="ev-place">
+                    📍 Los Angeles Convention Center, EE. UU. / Online
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">1 al 4 de julio de 2027 •</div>
+                  <div class="ev-time">14:00 a 00:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta en streams y tráilers oficiales</span
+                  >
+                  <div class="perm-note">
+                    <strong>CO-STREAM COMENTADO PERMITIDO:</strong> Crunchyroll,
+                    Netflix Anime y Bandai Namco transmiten paneles abiertos en
+                    YouTube/Twitch; mutear música licenciada.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    YouTube Anime Expo / Crunchyroll
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://anime-expo.org"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://anime-expo.org"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@anime-expo.org" class="mail-link"
+                      >✉ press@anime-expo.org</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="gaming"
+              >
+                <td>
+                  <span class="cat-tag">Gaming / Speedrun / Benéfico</span>
+                  <div class="ev-name">Summer Games Done Quick 2027 (SGDQ)</div>
+                  <div class="ev-place">📍 EE. UU. / Twitch &amp; YouTube</div>
+                </td>
+                <td>
+                  <div class="ev-date">Julio 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">24 horas en vivo (Maratón)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Co-stream comunitario)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN COMENTADA PERMITIDA:</strong> Edición
+                    de verano de la maratón de speedruns con señal abierta en
+                    Twitch y YouTube para reaccionar con invitados.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Twitch GamesDoneQuick / YouTube</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://gamesdonequick.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://gamesdonequick.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@gamesdonequick.com" class="mail-link"
+                      >✉ press@gamesdonequick.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="paraguay"
+                data-category="comiccon"
+              >
+                <td>
+                  <span class="cat-tag"
+                    >Comic-Con / Anime / Gaming / Paraguay</span
+                  >
+                  <div class="ev-name">Comic Con Paraguay 2027</div>
+                  <div class="ev-place">
+                    📍 Centro de Convenciones Mariscal / Conmebol, Asunción,
+                    Paraguay
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">16 al 18 de julio de 2027 •</div>
+                  <div class="ev-time">12:00 a 23:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Acreditación de prensa)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Mayor
+                    convención de cómics, anime y esports en Paraguay. Solicitar
+                    pase de prensa/creador 1 mes antes.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    Web Oficial Comic Con Paraguay
+                  </div>
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://comiccon.com.py"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://comiccon.com.py"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:prensa@comiccon.com.py" class="mail-link"
+                      >✉ prensa@comiccon.com.py</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="comiccon"
+              >
+                <td>
+                  <span class="cat-tag">Comic-Con / Cine / Series</span>
+                  <div class="ev-name">San Diego Comic-Con 2027 (SDCC)</div>
+                  <div class="ev-place">
+                    📍 San Diego Convention Center, EE. UU.
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">22 al 25 de julio de 2027 •</div>
+                  <div class="ev-time">14:00 a 23:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada / Paneles selectos</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO A ESTUDIOS / PRENSA SDCC:</strong> Los
+                    paneles de Hall H no se transmiten completos; retransmitir
+                    tráilers oficiales liberados en canales de estudios.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Comic-Con / Estudios</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://comic-con.org"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://comic-con.org"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@comic-con.org" class="mail-link"
+                      >✉ press@comic-con.org</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="event-row" data-country="global" data-category="uap">
+                <td>
+                  <span class="cat-tag">UFO / UAP / NHI / Gobierno</span>
+                  <div class="ev-name">
+                    Audiencias Públicas UAP - Congreso de EE. UU.
+                  </div>
+                  <div class="ev-place">
+                    📍 Capitolio, Washington D. C. / YouTube Oficial
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">Julio 2027 •</div>
+                  <div class="ev-time">
+                    11:00 ART (Ventana habitual verano boreal)
+                  </div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Dominio Público Gubernamental)</span
+                  >
+                  <div class="perm-note">
+                    <strong>NO REQUIERE PERMISO (DOMINIO PÚBLICO):</strong>
+                    Transmisiones del House Oversight Committee son de dominio
+                    público estadounidense. Retransmisión libre en YouTube/Kick.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    YouTube House Oversight Committee
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://house.gov" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://house.gov"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a
+                      href="mailto:oversight.press@mail.house.gov"
+                      class="mail-link"
+                      >✉ oversight.press@mail.house.gov</a
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AGOSTO 2027 -->
+      <section class="month-block" id="agosto" data-month="agosto">
+        <div class="season-kicker">TEMPORADA 2027</div>
+        <h2 class="month-heading">AGOSTO 2027</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%">Evento &amp; Categoría</th>
+                <th style="width: 17%">Fecha y Horario (ART)</th>
+                <th style="width: 27%">Retransmisión &amp; Permisos</th>
+                <th style="width: 15%">Plataforma Oficial</th>
+                <th style="width: 15%">Contacto &amp; Enlaces</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="event-row" data-country="chile" data-category="anime">
+              <td>
+                <span class="cat-tag">Anime / Animación / Gaming / Chile</span>
+                <div class="ev-name">Festigame / Super Japan Expo Chile 2027</div>
+                <div class="ev-place">📍 Espacio Riesco / Parque Estadio Nacional, Santiago, Chile</div>
+              </td>
+              <td>
+                <div class="ev-date">Agosto 2027 (Fecha a confirmar) •</div>
+                <div class="ev-time">12:00 a 21:00 ART</div>
+              </td>
+              <td>
+                <span class="status-badge status-private">Privada (Acreditación de prensa)</span>
+                <div class="perm-note"><strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Principales eventos de anime, actores de doblaje y videojuegos en Chile. Tramitar pase de creador con antelación.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube / Twitch Oficial</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://festigame.com" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://festigame.com" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:prensa@festigame.com" class="mail-link">✉ prensa@festigame.com</a>
+                </div>
+              </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="paraguay"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag">Tecnología / Gaming / Paraguay</span>
+                  <div class="ev-name">SAGSE Paraguay 2027</div>
+                  <div class="ev-place">
+                    📍 Hotel Casino Acaray, Ciudad del Este, Paraguay
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">4 al 6 de agosto de 2027 •</div>
+                  <div class="ev-time">11:00 a 20:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Acreditación de prensa)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Cumbre de
+                    tecnología, iGaming y regulación digital en la Triple
+                    Frontera. Solicitar pase de prensa con antelación.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Web Oficial SAGSE Latam</div>
+                  <a
+                    href="https://sagselatam.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://sagselatam.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://sagselatam.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:hola@sagselatam.com" class="mail-link"
+                      >✉ hola@sagselatam.com</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="ciberseguridad"
+              >
+                <td>
+                  <span class="cat-tag">Ciberseguridad / Hacking</span>
+                  <div class="ev-name">
+                    DEF CON 35 (Hacking &amp; Cybersecurity)
+                  </div>
+                  <div class="ev-place">📍 Las Vegas, EE. UU. / Online</div>
+                </td>
+                <td>
+                  <div class="ev-date">5 al 8 de agosto de 2027 •</div>
+                  <div class="ev-time">14:00 a 22:00 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-private"
+                    >Privada (Acreditación de prensa)</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Solicitar
+                    pase de prensa en defcon.org. Las charlas grabadas se suben
+                    luego bajo licencia abierta para analizar en vivo.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube DEFCONConference</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://defcon.org" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://defcon.org"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@defcon.org" class="mail-link"
+                      >✉ press@defcon.org</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="gaming"
+              >
+                <td>
+                  <span class="cat-tag">Gaming / Anuncios</span>
+                  <div class="ev-name">Gamescom Opening Night Live 2027</div>
+                  <div class="ev-place">📍 Colonia, Alemania / Online</div>
+                </td>
+                <td>
+                  <div class="ev-date">17 de agosto de 2027 •</div>
+                  <div class="ev-time">15:00 a 17:30 ART (Estimado)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta con registro de creador</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO (PORTAL CREADORES):</strong>
+                    Registrarse en el formulario de co-streaming de Gamescom /
+                    Geoff Keighley 3 semanas antes para YouTube/Kick.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    YouTube gamescom / thegameawards
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://gamescom.global"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://gamescom.global"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:creator@gamescom.de" class="mail-link"
+                      >✉ creator@gamescom.de</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="event-row"
+                data-country="global"
+                data-category="gaming"
+              >
+                <td>
+                  <span class="cat-tag">Gaming / Esports / Fighting Games</span>
+                  <div class="ev-name">
+                    EVO 2027 (Evolution Championship Series)
+                  </div>
+                  <div class="ev-place">📍 Las Vegas, EE. UU. / Twitch &amp; YouTube</div>
+                </td>
+                <td>
+                  <div class="ev-date">Agosto 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">14:00 a 01:00 ART (Finales domingo)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta con registro Co-Stream</span
+                  >
+                  <div class="perm-note">
+                    <strong>PEDIR PERMISO / REGISTRO CO-STREAM:</strong> EVO
+                    habilita formulario oficial de co-streaming para Twitch y
+                    YouTube antes del torneo para reaccionar a finales y
+                    anuncios de juegos.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">Twitch EVO / YouTube</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a href="https://evo.gg" target="_blank" class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a href="https://evo.gg" target="_blank" class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:press@evo.gg" class="mail-link"
+                      >✉ press@evo.gg</a
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEPTIEMBRE 2027 -->
+    <section class="month-block" id="septiembre" data-month="septiembre">
+      <div class="season-kicker">TEMPORADA 2027</div>
+      <h2 class="month-heading">SEPTIEMBRE 2027</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Evento &amp; Categoría</th>
+              <th style="width: 17%;">Fecha y Horario (ART)</th>
+              <th style="width: 27%;">Retransmisión &amp; Permisos</th>
+              <th style="width: 15%;">Plataforma Oficial</th>
+              <th style="width: 15%;">Contacto &amp; Enlaces</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+                class="event-row"
+                data-country="argentina"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag"
+                    >Tecnología / IA / Ciencia / Argentina &amp; Chile</span
+                  >
+                  <div class="ev-name">Nerdearla 2027 (Edición Cono Sur)</div>
+                  <div class="ev-place">
+                    📍 Ciudad Cultural Konex, Buenos Aires / YouTube Nerdearla
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">Septiembre 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">10:00 a 20:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Streaming gratuito de charlas)</span
+                  >
+                  <div class="perm-note">
+                    <strong>CO-STREAM PERMITIDO CON CRÉDITO:</strong> Evento
+                    gratuito de tecnología, programación, IA y divulgación
+                    científica. Ideal para reaccionar en vivo con invitados.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Nerdearla</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://nerdearla.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://nerdearla.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:info@nerdearla.com" class="mail-link"
+                      >✉ info@nerdearla.com</a
+                    >
+                  </div>
+                </td>
+            </tr>
+            <tr class="event-row" data-country="chile" data-category="ciberseguridad">
+              <td>
+                <span class="cat-tag">Ciberseguridad / Tecnología / Chile</span>
+                <div class="ev-name">Cyber Summit Santiago 2027</div>
+                <div class="ev-place">📍 Centro de Eventos Hilaria, Santiago, Chile</div>
+              </td>
+              <td>
+                <div class="ev-date">2 de septiembre de 2027 •</div>
+                <div class="ev-time">09:00 a 18:00 ART</div>
+              </td>
+              <td>
+                <span class="status-badge status-private">Privada (Acreditación de prensa)</span>
+                <div class="perm-note"><strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Cumbre nacional de ciberseguridad e IA aplicada a defensa digital en Chile.</div>
+              </td>
+              <td>
+                <div class="platform-name">Web Oficial Cyber Summit</div>
+                <a href="https://cybersummit.cl" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://cybersummit.cl" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://cybersummit.cl" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:contacto@cybersummit.cl" class="mail-link">✉ contacto@cybersummit.cl</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="global" data-category="tecnologia">
+              <td>
+                <span class="cat-tag">Tecnología / Hardware / Gadgets</span>
+                <div class="ev-name">Apple Event 2027 (Lanzamiento iPhone)</div>
+                <div class="ev-place">📍 Apple Park, Cupertino / Online</div>
+              </td>
+              <td>
+                <div class="ev-date">7 de septiembre de 2027 •</div>
+                <div class="ev-time">14:00 ART (Estimado)</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta (Solo directo comentado)</span>
+                <div class="perm-note"><strong>RETRANSMISIÓN EN VIVO PERMITIDA:</strong> Permitido reaccionar en vivo en YouTube/Kick. Silenciar música de intro/outro para evitar bloqueo del VOD.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube Apple</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://apple.com" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://apple.com" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:media.help@apple.com" class="mail-link">✉ media.help@apple.com</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="global" data-category="anime">
+              <td>
+                <span class="cat-tag">Anime / Animación / Anuncios</span>
+                <div class="ev-name">Aniplex Online Fest 2027</div>
+                <div class="ev-place">📍 Online / YouTube Aniplex USA</div>
+              </td>
+              <td>
+                <div class="ev-date">Septiembre 2027 (Fecha a confirmar) •</div>
+                <div class="ev-time">23:00 ART (Estimado)</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta (Reacción a tráilers y paneles)</span>
+                <div class="perm-note"><strong>CO-STREAM COMENTADO PERMITIDO:</strong> Evento global gratuito de anime con adelantos de temporadas. Mutear bloques musicales en vivo para evitar reclamos de Content ID.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube Aniplex USA</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://aniplex-online-fest.com" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://aniplex-online-fest.com" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="global" data-category="premios">
+              <td>
+                <span class="cat-tag">Series / TV / Premios</span>
+                <div class="ev-name">Premios Emmy 2027 (79.ª Edición)</div>
+                <div class="ev-place">📍 Peacock Theater, Los Ángeles, EE. UU.</div>
+              </td>
+              <td>
+                <div class="ev-date">19 de septiembre de 2027 •</div>
+                <div class="ev-time">21:00 ART (Estimado)</div>
+              </td>
+              <td>
+                <span class="status-badge status-closed">Cerrada (Solo Watch Party sin señal)</span>
+                <div class="perm-note"><strong>NO SE PERMITE RETRANSMITIR SEÑAL:</strong> Derechos televisivos estrictos. Hacer Watch Party sin señal de video ni audio oficial.</div>
+              </td>
+              <td>
+                <div class="platform-name">NBC / Peacock / YouTube Television Academy</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://televisionacademy.com" target="_blank" class="btn-web">WEB OFICIAL</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="global" data-category="gaming">
+              <td>
+                <span class="cat-tag">Gaming / Anime / Anuncios</span>
+                <div class="ev-name">Tokyo Game Show 2027 (TGS)</div>
+                <div class="ev-place">📍 Makuhari Messe, Chiba, Japón / Online</div>
+              </td>
+              <td>
+                <div class="ev-date">23 al 26 de septiembre de 2027 •</div>
+                <div class="ev-time">Desde 22:00 ART (Estimado)</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta en streams oficiales TGS</span>
+                <div class="perm-note"><strong>PEDIR PERMISO / VERIFICAR STREAM OFICIAL:</strong> TGS suele permitir co-stream del canal oficial de YouTube en YouTube/Kick, pero algunos publishers bloquean música.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube Tokyo Game Show</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://nikkeibp.co.jp" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://nikkeibp.co.jp" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:tgs-press@nikkeibp.co.jp" class="mail-link">✉ tgs-press@nikkeibp.co.jp</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OCTUBRE 2027 -->
+    <section class="month-block" id="octubre" data-month="octubre">
+      <div class="season-kicker">TEMPORADA 2027</div>
+      <h2 class="month-heading">OCTUBRE 2027</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Evento &amp; Categoría</th>
+              <th style="width: 17%;">Fecha y Horario (ART)</th>
+              <th style="width: 27%;">Retransmisión &amp; Permisos</th>
+              <th style="width: 15%;">Plataforma Oficial</th>
+              <th style="width: 15%;">Contacto &amp; Enlaces</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="event-row" data-country="uruguay" data-category="ciberseguridad">
+              <td>
+                <span class="cat-tag">Tecnología / Redes / Ciberseguridad / Uruguay</span>
+                <div class="ev-name">LACNIC 48 / LACNOG 2027</div>
+                <div class="ev-place">📍 Punta del Este, Maldonado, Uruguay</div>
+              </td>
+              <td>
+                <div class="ev-date">4 al 7 de octubre de 2027 •</div>
+                <div class="ev-time">09:30 a 18:30 ART</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta (Streaming oficial libre)</span>
+                <div class="perm-note"><strong>RETRANSMISIÓN PERMITIDA CON CRÉDITO:</strong> Foro regional de infraestructura de Internet, IPv6 y ciberseguridad. Sesiones plenarias transmitidas en vivo en YouTube.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube LACNIC / Web Oficial</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://lacnic.net" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://lacnic.net" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:comunicaciones@lacnic.net" class="mail-link">✉ comunicaciones@lacnic.net</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="global" data-category="ciencia">
+              <td>
+                <span class="cat-tag">Espacio / Ciencia / Astronomía</span>
+                <div class="ev-name">Semana Mundial del Espacio 2027 (World Space Week)</div>
+                <div class="ev-place">📍 Global / NASA, ESA &amp; Agencias Espaciales</div>
+              </td>
+              <td>
+                <div class="ev-date">4 al 10 de octubre de 2027 •</div>
+                <div class="ev-time">Según agenda de agencias</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta (Dominio Público / Divulgación)</span>
+                <div class="perm-note"><strong>RETRANSMISIÓN LIBRE CON CRÉDITO:</strong> Charlas, lanzamientos y transmisiones especiales de NASA, ESA y agencias latinoamericanas (CONAE, AEXA).</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube World Space Week / NASA</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://worldspaceweek.org" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://worldspaceweek.org" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:media@worldspaceweek.org" class="mail-link">✉ media@worldspaceweek.org</a>
+                </div>
+              </td>
+            </tr>
+            <tr
+                class="event-row"
+                data-country="chile"
+                data-category="ciencia"
+              >
+                <td>
+                  <span class="cat-tag"
+                    >Ciencia / Astronomía / Espacio / Chile</span
+                  >
+                  <div class="ev-name">
+                    Festival de las Ciencias &amp; Observatorios Abiertos (ALMA / ESO)
+                  </div>
+                  <div class="ev-place">
+                    📍 Atacama / Santiago, Chile / YouTube ALMA &amp; ESO
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">Octubre 2027 (Semana de la Ciencia) •</div>
+                  <div class="ev-time">17:00 a 22:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Divulgación científica)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN DIVULGATIVA PERMITIDA:</strong>
+                    Charlas y conexiones en vivo desde radiotelescopios en
+                    Chile (ALMA / ESO). Citar fuente oficial en pantalla.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">
+                    YouTube ALMA Observatory / ESO
+                  </div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://almaobservatory.org"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://almaobservatory.org"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a href="mailto:alma-press@alma.cl" class="mail-link"
+                      >✉ alma-press@alma.cl</a
+                    >
+                  </div>
+                </td>
+            </tr>
+            <tr class="event-row" data-country="argentina" data-category="ciencia">
+              <td>
+                <span class="cat-tag">Ciencia / Física / Astronomía / Argentina</span>
+                <div class="ev-name">Conferencias de Física y Astronomía (Tipo Juan Maldacena)</div>
+                <div class="ev-place">📍 Usina del Arte / Planetario / Instituto Balseiro, Argentina</div>
+              </td>
+              <td>
+                <div class="ev-date">Octubre 2027 •</div>
+                <div class="ev-time">18:30 ART (Se confirma 3 semanas antes)</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta con autorización previa</span>
+                <div class="perm-note"><strong>PEDIR PERMISO POR MAIL A PRENSA:</strong> Las charlas de divulgación (Balseiro, Usina del Arte, Planetario) son gratuitas; pedir permiso para retransmitir con fines divulgativos.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube Instituto Balseiro / Cultura BA</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://ib.edu.ar" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://ib.edu.ar" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:prensa@ib.edu.ar" class="mail-link">✉ prensa@ib.edu.ar</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="argentina" data-category="gaming">
+              <td>
+                <span class="cat-tag">Gaming / Cultura Pop / Argentina</span>
+                <div class="ev-name">Argentina Game Show 2027 (AGS)</div>
+                <div class="ev-place">📍 Tecnópolis / Costa Salguero, Buenos Aires, Argentina</div>
+              </td>
+              <td>
+                <div class="ev-date">15 al 17 de octubre de 2027 •</div>
+                <div class="ev-time">12:00 a 22:00 ART (Estimado)</div>
+              </td>
+              <td>
+                <span class="status-badge status-private">Privada (Acreditación de creador)</span>
+                <div class="perm-note"><strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Solicitar acreditación de prensa o streamer en la web oficial de AGS 1 mes antes para cubrir escenarios en YouTube/Kick.</div>
+              </td>
+              <td>
+                <div class="platform-name">Twitch AGSOficial / YouTube</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://argentinagameshow.com" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://argentinagameshow.com" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:prensa@argentinagameshow.com" class="mail-link">✉ prensa@argentinagameshow.com</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="uruguay" data-category="ciencia">
+              <td>
+                <span class="cat-tag">Ciencia / Astronomía / Espacio / Uruguay</span>
+                <div class="ev-name">Jornadas de Astronomía y Ciencias del Espacio (Observatorio Los Molinos)</div>
+                <div class="ev-place">📍 Montevideo / Rocha, Uruguay</div>
+              </td>
+              <td>
+                <div class="ev-date">Octubre 2027 (Mes de la Ciencia) •</div>
+                <div class="ev-time">19:00 a 22:00 ART</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta con aviso previo</span>
+                <div class="perm-note"><strong>RETRANSMISIÓN DIVULGATIVA PERMITIDA:</strong> Charlas abiertas de astronomía y observación celeste en Uruguay. Ideal para analizar descubrimientos espaciales con invitados.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube MEC / OALM Uruguay</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://mec.gub.uy" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://mec.gub.uy" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:oalm@mec.gub.uy" class="mail-link">✉ oalm@mec.gub.uy</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="global" data-category="tecnologia">
+              <td>
+                <span class="cat-tag">IA / Robótica / Hardware</span>
+                <div class="ev-name">Tesla AI / We, Robot Event 2027</div>
+                <div class="ev-place">📍 California / Texas, EE. UU. / X &amp; YouTube</div>
+              </td>
+              <td>
+                <div class="ev-date">Octubre 2027 •</div>
+                <div class="ev-time">22:00 ART (Sujeto a anuncio de Elon Musk)</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta (Directo comentado)</span>
+                <div class="perm-note"><strong>RETRANSMISIÓN PERMITIDA:</strong> Tesla transmite abierto en X y YouTube; se permite reaccionar en vivo en YouTube y Kick sin reclamar derechos sobre el feed.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube Tesla / X (@Tesla)</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://tesla.com" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://tesla.com" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:press@tesla.com" class="mail-link">✉ press@tesla.com</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NOVIEMBRE 2027 -->
+    <section class="month-block" id="noviembre" data-month="noviembre">
+      <div class="season-kicker">TEMPORADA 2027</div>
+      <h2 class="month-heading">NOVIEMBRE 2027</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Evento &amp; Categoría</th>
+              <th style="width: 17%;">Fecha y Horario (ART)</th>
+              <th style="width: 27%;">Retransmisión &amp; Permisos</th>
+              <th style="width: 15%;">Plataforma Oficial</th>
+              <th style="width: 15%;">Contacto &amp; Enlaces</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="event-row" data-country="argentina" data-category="ciberseguridad">
+              <td>
+                <span class="cat-tag">Ciberseguridad / Tecnología / Argentina</span>
+                <div class="ev-name">Ekoparty Security Conference 2027 (Buenos Aires)</div>
+                <div class="ev-place">📍 Centro de Convenciones Buenos Aires (CEC), Argentina</div>
+              </td>
+              <td>
+                <div class="ev-date">3 al 5 de noviembre de 2027 •</div>
+                <div class="ev-time">10:00 a 19:00 ART (Estimado)</div>
+              </td>
+              <td>
+                <span class="status-badge status-private">Privada (Requiere acreditación de prensa)</span>
+                <div class="perm-note"><strong>PEDIR PERMISO DE RETRANSMISIÓN:</strong> Escribir a press@ekoparty.org para solicitar acreditación de prensa/streaming de las charlas principales en YouTube/Kick.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube Ekoparty</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://ekoparty.org" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://ekoparty.org" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:press@ekoparty.org" class="mail-link">✉ press@ekoparty.org</a>
+                </div>
+              </td>
+            </tr>
+            <tr
+                class="event-row"
+                data-country="global"
+                data-category="uap"
+              >
+                <td>
+                  <span class="cat-tag"
+                    >UFO / UAP / NHI / Ciencia Académica</span
+                  >
+                  <div class="ev-name">
+                    The Sol Foundation Annual Symposium 2027
+                  </div>
+                  <div class="ev-place">
+                    📍 EE. UU. / YouTube The Sol Foundation
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">Noviembre 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">14:00 a 22:00 ART</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Ponencias publicadas en YouTube)</span
+                  >
+                  <div class="perm-note">
+                    <strong>ANÁLISIS Y REACCIÓN PERMITIDA:</strong> Simposio
+                    académico sobre UAP con científicos y exfuncionarios (Garry
+                    Nolan, Karl Nell, etc.). Ideal para traducir y debatir
+                    ponencias con invitados.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube The Sol Foundation</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://thesolfoundation.org"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://thesolfoundation.org"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                    <a
+                      href="mailto:press@thesolfoundation.org"
+                      class="mail-link"
+                      >✉ press@thesolfoundation.org</a
+                    >
+                  </div>
+                </td>
+            </tr>
+            <tr
+                class="event-row"
+                data-country="global"
+                data-category="tecnologia"
+              >
+                <td>
+                  <span class="cat-tag">IA / Software / Desarrolladores</span>
+                  <div class="ev-name">
+                    Microsoft Ignite 2027 (Keynote IA &amp; Cloud)
+                  </div>
+                  <div class="ev-place">
+                    📍 EE. UU. / YouTube Microsoft &amp; Web Oficial
+                  </div>
+                </td>
+                <td>
+                  <div class="ev-date">Noviembre 2027 (Fecha a confirmar) •</div>
+                  <div class="ev-time">14:00 ART (Horario habitual)</div>
+                </td>
+                <td>
+                  <span class="status-badge status-open"
+                    >Abierta (Keynote comentada)</span
+                  >
+                  <div class="perm-note">
+                    <strong>RETRANSMISIÓN EN VIVO PERMITIDA:</strong>
+                    Conferencia anual de infraestructura, IA empresarial y
+                    Copilot emitida en abierto por YouTube para comentar en
+                    directo.
+                  </div>
+                </td>
+                <td>
+                  <div class="platform-name">YouTube Microsoft</div>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    class="channel-link"
+                    >▶ Canal Oficial</a
+                  >
+                </td>
+                <td>
+                  <div class="links-col">
+                    <a
+                      href="https://microsoft.com"
+                      target="_blank"
+                      class="btn-web"
+                      >WEB OFICIAL</a
+                    >
+                    <a
+                      href="https://microsoft.com"
+                      target="_blank"
+                      class="btn-press"
+                      >PERMISOS / PRENSA</a
+                    >
+                  </div>
+                </td>
+            </tr>
+            <tr class="event-row" data-country="argentina" data-category="tecnologia">
+              <td>
+                <span class="cat-tag">Tecnología / Software / IA / Argentina</span>
+                <div class="ev-name">Campus Party Argentina 2027</div>
+                <div class="ev-place">📍 Buenos Aires / Córdoba, Argentina</div>
+              </td>
+              <td>
+                <div class="ev-date">11 al 13 de noviembre de 2027 •</div>
+                <div class="ev-time">11:00 a 21:00 ART (Estimado)</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta con acreditación de prensa</span>
+                <div class="perm-note"><strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Contactar a prensa.ar@campus-party.org para cubrir conferencias de escenario principal.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube Campus Party</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://campus-party.org" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://campus-party.org" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:prensa.ar@campus-party.org" class="mail-link">✉ prensa.ar@campus-party.org</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="uruguay" data-category="uap">
+              <td>
+                <span class="cat-tag">UFO / UAP / NHI / Uruguay</span>
+                <div class="ev-name">Encuentro Regional de Investigación OVNI / UAP Uruguay</div>
+                <div class="ev-place">📍 Montevideo / Piriápolis, Uruguay</div>
+              </td>
+              <td>
+                <div class="ev-date">Noviembre 2027 (Fecha a confirmar) •</div>
+                <div class="ev-time">18:00 a 22:30 ART</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta con autorización previa</span>
+                <div class="perm-note"><strong>PEDIR PERMISO A ORGANIZADORES:</strong> Jornadas de análisis de casos UAP en el Río de la Plata y Cerro Pan de Azúcar (referencia CRIDOVNI / investigadores independientes).</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube Divulgación UAP / Redes</div>
+                <a href="https://fau.mil.uy" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://fau.mil.uy" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://fau.mil.uy" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:rrpp@fau.mil.uy" class="mail-link">✉ rrpp@fau.mil.uy</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DICIEMBRE 2027 -->
+    <section class="month-block" id="diciembre" data-month="diciembre">
+      <div class="season-kicker">TEMPORADA 2027</div>
+      <h2 class="month-heading">DICIEMBRE 2027</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Evento &amp; Categoría</th>
+              <th style="width: 17%;">Fecha y Horario (ART)</th>
+              <th style="width: 27%;">Retransmisión &amp; Permisos</th>
+              <th style="width: 15%;">Plataforma Oficial</th>
+              <th style="width: 15%;">Contacto &amp; Enlaces</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="event-row" data-country="global" data-category="gaming">
+              <td>
+                <span class="cat-tag">Gaming / Premios / Anuncios</span>
+                <div class="ev-name">The Game Awards 2027 (TGA)</div>
+                <div class="ev-place">📍 Peacock Theater, Los Ángeles / Online</div>
+              </td>
+              <td>
+                <div class="ev-date">9 de diciembre de 2027 •</div>
+                <div class="ev-time">21:30 a 01:00 ART (Estimado)</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta con registro Whitelist</span>
+                <div class="perm-note"><strong>PEDIR PERMISO DE RETRANSMISIÓN (WHITELIST):</strong> Completar formulario de Co-Streamers en https://thegameawards.com 3 semanas antes para YouTube/Kick. Silenciar música en vivo.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube thegameawards / Twitch</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://thegameawards.com" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://thegameawards.com" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:press@thegameawards.com" class="mail-link">✉ press@thegameawards.com</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="argentina" data-category="comiccon">
+              <td>
+                <span class="cat-tag">Comic-Con / Cine / Anime / Argentina</span>
+                <div class="ev-name">Argentina Comic-Con 2027 (Edición Diciembre)</div>
+                <div class="ev-place">📍 Centro Costa Salguero, Buenos Aires, Argentina</div>
+              </td>
+              <td>
+                <div class="ev-date">10 al 12 de diciembre de 2027 •</div>
+                <div class="ev-time">12:00 a 21:00 ART (Estimado)</div>
+              </td>
+              <td>
+                <span class="status-badge status-private">Privada (Acreditación de prensa)</span>
+                <div class="perm-note"><strong>PEDIR PERMISO / ACREDITACIÓN:</strong> Solicitar acreditación de prensa o creador de contenido 1 mes antes para cubrir escenarios y paneles en vivo.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube / Twitch Argentina Comic-Con</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://argentinacomiccon.com.ar" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://argentinacomiccon.com.ar" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                  <a href="mailto:prensa@comic-con.com.ar" class="mail-link">✉ prensa@comic-con.com.ar</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="event-row" data-country="global" data-category="anime">
+              <td>
+                <span class="cat-tag">Anime / Animación / Estrenos</span>
+                <div class="ev-name">Jump Festa 2028 (Edición Diciembre 2027)</div>
+                <div class="ev-place">📍 Makuhari Messe, Chiba, Japón / YouTube</div>
+              </td>
+              <td>
+                <div class="ev-date">18 y 19 de diciembre de 2027 •</div>
+                <div class="ev-time">21:00 a 05:00 ART (Estimado)</div>
+              </td>
+              <td>
+                <span class="status-badge status-open">Abierta en Jump Super Stage YouTube</span>
+                <div class="perm-note"><strong>REACCIÓN PERMITIDA A TRÁILERS OFICIALES:</strong> Shueisha libera adelantos de anime en YouTube JUMP Channel; comentar tráilers oficiales y mutear canciones con derechos.</div>
+              </td>
+              <td>
+                <div class="platform-name">YouTube JUMP Channel / Jump Festa</div>
+                <a href="https://youtube.com" target="_blank" class="channel-link">▶ Canal Oficial</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a href="https://jumpfesta.com" target="_blank" class="btn-web">WEB OFICIAL</a>
+                  <a href="https://shueisha.co.jp" target="_blank" class="btn-press">PERMISOS / PRENSA</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <strong>FRIKKILENDAR 2027</strong> • Guía de Co-Streaming para Streamers  • Horarios expresados en hora de Argentina (ART) • Creado por <a href="https://linktr.ee/gabriellugooo" target="_blank" class="channel-link">GabrielLugooo</a>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      let activeCountry = "all";
+      let activeCategory = "all";
+      let activePermission = "all";
+      let searchQuery = "";
+
+      const countryBtns = document.querySelectorAll("#country-filters .filter-btn");
+      const categoryBtns = document.querySelectorAll("#category-filters .filter-btn");
+      const permissionBtns = document.querySelectorAll("#permission-filters .filter-btn");
+      const searchInput = document.getElementById("search-input");
+      const rows = document.querySelectorAll(".event-row");
+      const monthBlocks = document.querySelectorAll(".month-block");
+      const statusText = document.getElementById("filter-status");
+      const emptyMsg = document.getElementById("empty-msg");
+      const resetBtn = document.getElementById("reset-btn");
+
+      const toggleTemplateBtn = document.getElementById("toggle-template-btn");
+      const templateDrawer = document.getElementById("template-drawer");
+      const copyTemplateBtn = document.getElementById("copy-template-btn");
+      const emailTemplateText = document.getElementById("email-template-text");
+
+      function updateCalendar() {
+        let totalVisible = 0;
+
+        rows.forEach((row) => {
+          const rowCountry = row.dataset.country;
+          const rowCategory = row.dataset.category;
+          const rowText = row.textContent.toLowerCase();
+
+          let rowPermission = "open";
+          if (row.querySelector(".status-private")) rowPermission = "private";
+          if (row.querySelector(".status-closed")) rowPermission = "closed";
+
+          const matchCountry = activeCountry === "all" || rowCountry === activeCountry;
+          const matchCategory = activeCategory === "all" || rowCategory === activeCategory;
+          const matchPermission = activePermission === "all" || rowPermission === activePermission;
+          const matchSearch = searchQuery === "" || rowText.includes(searchQuery);
+
+          if (matchCountry && matchCategory && matchPermission && matchSearch) {
+            row.style.display = "";
+            totalVisible++;
+          } else {
+            row.style.display = "none";
+          }
+        });
+
+        monthBlocks.forEach((block) => {
+          const monthId = block.dataset.month;
+          const visibleRows = block.querySelectorAll('.event-row:not([style*="display: none"])');
+          const count = visibleRows.length;
+
+          block.style.display = count > 0 ? "" : "none";
+
+          const pill = document.querySelector(`.month-pill[data-nav="${monthId}"]`);
+          if (pill) {
+            pill.textContent = `${monthId.toUpperCase()} (${count})`;
+            pill.classList.toggle("disabled", count === 0);
+          }
+        });
+
+        if (activeCountry === "all" && activeCategory === "all" && activePermission === "all" && searchQuery === "") {
+          statusText.textContent = `Mostrando todos los eventos (${totalVisible})`;
+        } else {
+          statusText.textContent = `Mostrando ${totalVisible} de ${rows.length} eventos filtrados`;
+        }
+
+        emptyMsg.style.display = totalVisible === 0 ? "block" : "none";
+      }
+
+      countryBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          countryBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCountry = btn.dataset.country;
+          updateCalendar();
+        });
+      });
+
+      categoryBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          categoryBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.dataset.category;
+          updateCalendar();
+        });
+      });
+
+      permissionBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          permissionBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activePermission = btn.dataset.permission;
+          updateCalendar();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        updateCalendar();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        activeCountry = "all";
+        activeCategory = "all";
+        activePermission = "all";
+        searchQuery = "";
+        searchInput.value = "";
+        countryBtns.forEach((b) => b.classList.toggle("active", b.dataset.country === "all"));
+        categoryBtns.forEach((b) => b.classList.toggle("active", b.dataset.category === "all"));
+        permissionBtns.forEach((b) => b.classList.toggle("active", b.dataset.permission === "all"));
+        updateCalendar();
+      });
+
+      toggleTemplateBtn.addEventListener("click", () => {
+        templateDrawer.classList.toggle("open");
+      });
+
+      copyTemplateBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(emailTemplateText.value);
+          copyTemplateBtn.textContent = "✔ ¡Plantilla copiada!";
+          setTimeout(() => {
+            copyTemplateBtn.textContent = "📋 Copiar plantilla";
+          }, 2200);
+        } catch (err) {
+          emailTemplateText.select();
+          document.execCommand("copy");
+          copyTemplateBtn.textContent = "✔ ¡Plantilla copiada!";
+          setTimeout(() => {
+            copyTemplateBtn.textContent = "📋 Copiar plantilla";
+          }, 2200);
+        }
+      });
+
+      const monthMap = {
+        enero: "01", febrero: "02", marzo: "03", abril: "04",
+        mayo: "05", junio: "06", julio: "07", agosto: "08",
+        septiembre: "09", octubre: "10", noviembre: "11", diciembre: "12"
+      };
+
+      rows.forEach((row) => {
+        const linksCol = row.querySelector(".links-col");
+        if (!linksCol) return;
+
+        const icsBtn = document.createElement("button");
+        icsBtn.type = "button";
+        icsBtn.className = "btn-ics";
+        icsBtn.textContent = "📅 Agendar (.ics)";
+
+        icsBtn.addEventListener("click", () => {
+          const title = row.querySelector(".ev-name")?.textContent.trim() || "Evento FrikkiLendar";
+          const place = row.querySelector(".ev-place")?.textContent.replace("📍", "").trim() || "";
+          const dateText = row.querySelector(".ev-date")?.textContent.trim() || "";
+          const timeText = row.querySelector(".ev-time")?.textContent.trim() || "";
+          const permText = row.querySelector(".perm-note")?.textContent.trim() || "";
+          const monthId = row.closest(".month-block")?.dataset.month || "enero";
+
+          const monthNum = monthMap[monthId] || "01";
+          const dayMatch = dateText.match(/\b(\d{1,2})\b/);
+          const dayNum = dayMatch ? dayMatch[1].padStart(2, "0") : "01";
+          const startDate = `2027${monthNum}${dayNum}`;
+
+          const icsContent = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//FrikkiLendar 2027//ES",
+            "BEGIN:VEVENT",
+            `SUMMARY:${title}`,
+            `DTSTART;VALUE=DATE:${startDate}`,
+            `DTEND;VALUE=DATE:${startDate}`,
+            `LOCATION:${place}`,
+            `DESCRIPTION:Horario: ${timeText} | ${permText}`,
+            "END:VEVENT",
+            "END:VCALENDAR"
+          ].join("\r\n");
+
+          const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-2027.ics`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        linksCol.appendChild(icsBtn);
+      });
+
+      const exportAllIcsBtn = document.getElementById("export-all-ics-btn");
+
+      if (exportAllIcsBtn) {
+        exportAllIcsBtn.addEventListener("click", () => {
+          const targetRows = Array.from(rows).filter((r) => r.style.display !== "none");
+          if (targetRows.length === 0) return;
+
+          const eventsBlock = targetRows.map((row, idx) => {
+            const title = (row.querySelector(".ev-name")?.textContent.trim() || "Evento FrikkiLendar").replace(/[,;]/g, " ");
+            const place = (row.querySelector(".ev-place")?.textContent.replace("📍", "").trim() || "").replace(/[,;]/g, " ");
+            const dateText = row.querySelector(".ev-date")?.textContent.trim() || "";
+            const timeText = row.querySelector(".ev-time")?.textContent.trim() || "";
+            const permText = (row.querySelector(".perm-note")?.textContent.trim() || "").replace(/\r?\n|\r/g, " ").replace(/[,;]/g, " ");
+            const monthId = row.closest(".month-block")?.dataset.month || "enero";
+
+            const monthNum = monthMap[monthId] || "01";
+            const dayMatch = dateText.match(/\b(\d{1,2})\b/);
+            const dayNum = dayMatch ? dayMatch[1].padStart(2, "0") : "01";
+            const startDate = `2027${monthNum}${dayNum}`;
+
+            return [
+              "BEGIN:VEVENT",
+              `UID:frikkilendar-2027-${idx}-${startDate}@frikkilendar`,
+              `SUMMARY:${title}`,
+              `DTSTART;VALUE=DATE:${startDate}`,
+              `DTEND;VALUE=DATE:${startDate}`,
+              `LOCATION:${place}`,
+              `DESCRIPTION:Horario: ${timeText} | ${permText}`,
+              "END:VEVENT"
+            ].join("\r\n");
+          }).join("\r\n");
+
+          const fullIcs = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//FrikkiLendar 2027//ES",
+            "CALSCALE:GREGORIAN",
+            eventsBlock,
+            "END:VCALENDAR"
+          ].join("\r\n");
+
+          const blob = new Blob([fullIcs], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `frikkilendar-2027-eventos (${targetRows.length}).ics`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      updateCalendar();
+    });
+
+  </script>
+</body>
+</html>
