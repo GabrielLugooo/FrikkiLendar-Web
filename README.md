@@ -3,7 +3,7 @@
 # FRIKKILENDAR — Calendario Oficial de Streams & Eventos 2027
 
 <a href="https://github.com/GabrielLugooo/FrikkiLendar-Web" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20en%20Español-000000" alt="FrikkiLendar en Español" /></a>
-<a href="https://github.com/GabrielLugooo/FrikkiLendar-Web/blob/main/README%20English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20en%20Ingles-green" alt="FrikkiLendar en Ingles" /></a>
+<a href="https://github.com/GabrielLugooo/FrikkiLendar-Web/blob/main/README-English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20en%20Ingles-green" alt="FrikkiLendar en Ingles" /></a>
 
 ### Objetivo
 

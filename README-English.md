@@ -2,7 +2,7 @@
 
 # FRIKKILENDAR — Official 2027 Streams & Events Calendar
 
-<a href="https://github.com/GabrielLugooo/FrikkiLendar-Web/blob/main/README%20English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20in%20English-000000" alt="FrikkiLendar in English" /></a><a href="https://github.com/GabrielLugooo/FrikkiLendar-Web" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20in%20Spanish-green" alt="FrikkiLendar in Spanish" /></a>
+<a href="https://github.com/GabrielLugooo/FrikkiLendar-Web/blob/main/README-English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20in%20English-000000" alt="FrikkiLendar in English" /></a><a href="https://github.com/GabrielLugooo/FrikkiLendar-Web" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20in%20Spanish-green" alt="FrikkiLendar in Spanish" /></a>
 
 ### Objective
 
