@@ -56,8 +56,7 @@ FrikkiLendar-Web es un proyecto de código abierto de uso libre y gratuito con f
 </p>
 
 <p align="left">
-<a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/README.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Version%20del%20Perfil-Version%20Español-green" alt="Version Español" /></a>
-<a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/Readme%20English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Version%20del%20Perfil-Version%20Ingles-green" alt="Version Ingles" /></a>
+<a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/README.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Perfil-Version%20Español-green" alt="Version Español" /></a><a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/Readme%20English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Perfil-Version%20Ingles-green" alt="Version Ingles" /></a>
 </p>
 
 <a href="https://linktr.ee/gabriellugooo" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Credits-Gabriel%20Lugo-green" alt="Credits" /></a>
