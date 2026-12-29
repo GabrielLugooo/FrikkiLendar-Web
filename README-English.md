@@ -2,7 +2,8 @@
 
 # FRIKKILENDAR — Official 2027 Streams & Events Calendar
 
-<a href="https://github.com/GabrielLugooo/FrikkiLendar-Web/blob/main/README-English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20in%20English-000000" alt="FrikkiLendar in English" /></a><a href="https://github.com/GabrielLugooo/FrikkiLendar-Web" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20in%20Spanish-green" alt="FrikkiLendar in Spanish" /></a>
+<a href="https://github.com/GabrielLugooo/FrikkiLendar-Web/blob/main/README-English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20in%20English-000000" alt="FrikkiLendar in English" /></a> 
+<a href="https://github.com/GabrielLugooo/FrikkiLendar-Web" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20in%20Spanish-green" alt="FrikkiLendar in Spanish" /></a>
 
 ### Objective
 
@@ -54,10 +55,11 @@ FrikkiLendar-Web is a free, open-source project intended for informational and o
 </p>
 
 <p align="left">
-<a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/Readme%20English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Profile-English%20Version-green" alt="English Version" /></a><a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/README.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Profile-Spanish%20Version-green" alt="Spanish Version" /></a>
+<a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/Readme%20English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Profile-English%20Version-green" alt="English Version" /></a> 
+<a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/README.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Profile-Spanish%20Version-green" alt="Spanish Version" /></a>
 
 </p>
 
 <a href="https://linktr.ee/gabriellugooo" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Credits-Gabriel%20Lugo-green" alt="Credits" /></a>
-<img align="center" src="https://komarev.com/ghpvc/?username=GabrielLugoo&label=Profile%20views&color=green&base=1" alt="GabrielLugooo" />
+<img align="center" src="https://komarev.com/ghpvc/?username=GabrielLugoo&label=Profile%20Views&color=green&base=1" alt="GabrielLugooo" />
 <a href="" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Last%20Edited-02%2010%202060-green" alt="Last Edited" /></a>

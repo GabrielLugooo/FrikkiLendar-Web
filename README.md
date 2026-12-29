@@ -56,9 +56,10 @@ FrikkiLendar-Web es un proyecto de código abierto de uso libre y gratuito con f
 </p>
 
 <p align="left">
-<a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/README.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Perfil-Version%20Español-green" alt="Version Español" /></a><a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/Readme%20English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Perfil-Version%20Ingles-green" alt="Version Ingles" /></a>
+<a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/README.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Perfil-Version%20Español-green" alt="Version Español" /></a> 
+<a href="https://github.com/GabrielLugooo/GabrielLugooo/blob/main/Readme%20English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Perfil-Version%20Ingles-green" alt="Version Ingles" /></a>
 </p>
 
-<a href="https://linktr.ee/gabriellugooo" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Credits-Gabriel%20Lugo-green" alt="Credits" /></a>
-<img align="center" src="https://komarev.com/ghpvc/?username=GabrielLugoo&label=Profile%20views&color=green&base=1" alt="GabrielLugooo" />
-<a href="" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Last%20Edited-02%2010%202060-green" alt="Last Edited" /></a>
+<a href="https://linktr.ee/gabriellugooo" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Creditos-Gabriel%20Lugo-green" alt="Creditos" /></a>
+<img align="center" src="https://komarev.com/ghpvc/?username=GabrielLugoo&label=Vistas%20Perfil&color=green&base=1" alt="GabrielLugooo" />
+<a href="" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/Ultima%20Edicion-02%2010%202060-green" alt="Ultima Edicion" /></a>
