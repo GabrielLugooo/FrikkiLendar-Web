@@ -4,11 +4,11 @@
 
 <a href="https://github.com/GabrielLugooo/FrikkiLendar-Web/blob/main/README%20English.md" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20in%20English-000000" alt="FrikkiLendar in English" /></a><a href="https://github.com/GabrielLugooo/FrikkiLendar-Web" target="_blank" rel="noreferrer noopener"> <img align="center" src="https://img.shields.io/badge/FrikkiLendar%20in%20Spanish-green" alt="FrikkiLendar in Spanish" /></a>
 
-## Objective
+### Objective
 
 **FrikkiLendar** is a minimalist, self-contained, open-source web application designed for content creators, streamers, and public-facing commentators on **YouTube** and **Kick**. It consolidates major global and Southern Cone (**Argentina, Chile, Uruguay, and Paraguay**) events for the 2027 season—all with confirmed streaming—alongside their respective co-streaming policies, press links, and scheduling tools.
 
-## Features
+### Features
 
 - **Multi-Criteria Filters & Instant Search:** Filter events in real-time by **country or region**, **category** (*Technology/AI, Cybersecurity, Gaming, Anime/Animation, Comic-Con, UFO/UAP/NHI, Science/Space, and Awards*), **permission type** (*Open, Private, or Closed*), or by keyword. - **Accreditation and Co-streaming Management:** Displays the rights status for each broadcast, provides direct links to official channels, and includes press contact emails for requesting authorization.
 
@@ -20,12 +20,12 @@
 <img align="center" src="img/frikkilendar-002.jpg" alt="frikkilendar-002" />
 
 
-## Web Access and Source Code
+### Web Access and Source Code
 
 - **[View FrikkiLendar Website (GitHub Pages):](https://gabriellugooo.github.io/FrikkiLendar-Web/)**
 - **[Source Code on GitHub:](https://github.com/GabrielLugooo/FrikkiLendar-Web)**
 
-## Running Locally (for Developers)
+### Running Locally (for Developers)
 
 ```bash
 git clone https://github.com/GabrielLugooo/FrikkiLendar-Web
